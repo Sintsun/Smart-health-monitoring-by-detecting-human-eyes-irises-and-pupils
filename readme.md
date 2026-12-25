@@ -1,106 +1,242 @@
-# Smartphone-Based Pupillometry for Stress Monitoring
+# Smartphone pupillometry for stress monitoring
 
-## Project Overview
-This repository contains the R code and documentation for a research study investigating the feasibility of using smartphone-based pupillometry to monitor psychological stress levels. The study explores the relationship between pupil size (measured as pupil-to-iris ratio) and heart rate variability (HRV) under varying stress conditions induced by playing the Tetris game at different difficulty levels. The experiments aim to validate pupil size as a non-invasive, cost-effective physiological indicator of stress, using HRV as a benchmark.
+A final-year research project that asks whether a smartphone camera can detect stress from pupil size. Volunteers played Tetris at easy and hard levels while a phone app measured their pupil-to-iris ratio and an armband recorded heart rate variability (HRV), which served as the comparison. This repository holds the data, the R analysis scripts, the report and the slides.
 
-The project includes two experiments:
-1. **Experiment 1**: Examines the effect of stress levels (easy vs. difficult Tetris levels) on pupil size and HRV with 18 participants.
-2. **Experiment 2**: Refines the experimental design with a baseline measurement, increased Tetris difficulty (Level 15), and procedural improvements, involving 17 participants.
+![Bar charts for experiment 2. The mean pupil-to-iris ratio rises from 0.404 at baseline to 0.476 at Tetris level 15, and the mean HRV score falls from 67.9 to 60.1](images/experiment2-means.png)
 
-Additionally, a pre-study assesses the effect of screen luminance on pupil size to rule out confounding factors.
+*Group means from experiment 2, drawn from `test 2.xlsx`.*
 
-## Experiment Setup Image
-Below is an image of the experimental setup used in the study:
+**Main result.** In the second experiment, Tetris level 15 went together with larger pupils and lower HRV than the resting baseline. Compared with baseline, 16 of 17 participants had a larger pupil-to-iris ratio and 16 of 17 had a lower HRV score. The first experiment, with a lower difficulty (level 10), found no significant difference.
 
-![Experiment Setup](/images/smart-health.png)
+## Contents
 
-## Repository Contents
-- **R Scripts**:
-  - `stress_analysis.R`: Main script for data processing, statistical analysis (ANOVA, sign tests, Wilcoxon signed-rank tests, McNemar's tests), and visualization (bar plots, violin plots with boxplots).
-  - The script processes data from Excel files (`test 2.xlsx` and `Fyp Data.xlsx`), performs statistical tests, and generates visualizations to analyze pupil size and HRV under different stress conditions.
-- **Data**:
-  - `test 2.xlsx`: Dataset for the second experiment, containing pupil-to-iris ratio and HRV measurements for baseline (R1), break (R2), Level 1, and Level 15 conditions.
-  - `Fyp Data.xlsx`: Dataset for the pre-study and additional analyses, including screen vs. no-screen pupil measurements and Level 1 vs. Level 10 comparisons.
-- **Figures**:
-  - Bar plots for mean pupil size and HRV across conditions.
-  - Violin plots with boxplots for visualizing the distribution of pupil size and HRV.
-- **Tables**:
-  - Contingency tables for analyzing the interdependence of pupil size and HRV changes.
-  - Statistical test results (sign tests, Wilcoxon signed-rank tests, McNemar's tests).
-- **Documentation**:
-  - `Abstract`: Summarizes the study's objectives, methods, and findings.
-  - `Contents`: Outlines the structure of the research report.
-  - `List of Figures and Tables`: References visualizations and tables used in the analysis.
-  - `Introduction, Literature Review, Methodology, Results and Discussion, Conclusion`: Detailed sections from the research report, providing context, background, experimental design, results, and future work.
+- [Study design](#study-design)
+- [Results](#results)
+- [Repository contents](#repository-contents)
+- [Run the analysis](#run-the-analysis)
+- [What the scripts do](#what-the-scripts-do)
+- [Notes on the statistics](#notes-on-the-statistics)
+- [Limitations and future work](#limitations-and-future-work)
+- [References](#references)
 
-## Prerequisites
-To run the R script, ensure the following are installed:
-- **R** (version 4.0 or higher)
-- **R Packages**:
-  ```R
-  install.packages(c("readxl", "ggpubr", "ez", "dplyr", "reshape2", "coin", "nparld", "gtools", "BSDA"))
-  ```
-- **Excel Files**:
-  - Place `test 2.xlsx` and `Fyp Data.xlsx` in the working directory: `C:/Users/sints/OneDrive - City University of Hong Kong - Student/Desktop/Fyp Test/FypTest2 Data`.
+## Study design
 
-## Installation and Setup
-1. Clone this repository:
-   ```bash
-   [git clone https://github.com/your-username/stress-pupillometry.git](https://github.com/Sintsun/Smart-health-monitoring-by-detecting-human-eyes-irises-and-pupils.git)
-   ```
-2. Set the working directory in R:
-   ```R
-   setwd("path/to/your/directory")
-   ```
-3. Ensure the required Excel files are in the specified directory.
-4. Run the R script:
-   ```R
-   source("stress_analysis.R")
-   ```
+### What was measured
 
-## Usage
-The R script performs the following tasks:
-1. **Data Loading and Preprocessing**:
-   - Reads Excel files and reshapes data into a long format for analysis.
-   - Creates a `Condition` variable to categorize measurements (e.g., R1Ratio, R1HRV, Level1Ratio, Level15HRV).
-2. **Statistical Analysis**:
-   - Conducts repeated measures ANOVA to test the effect of stress conditions on pupil size and HRV.
-   - Performs post-hoc sign tests and Wilcoxon signed-rank tests for pairwise comparisons.
-   - Uses McNemar's test to analyze the interdependence of pupil size and HRV changes.
-3. **Visualization**:
-   - Generates bar plots for mean pupil size and HRV across conditions.
-   - Creates violin plots with boxplots to show the distribution of pupil size and HRV.
-4. **Pre-Study Analysis**:
-   - Tests the effect of screen luminance on pupil size using sign tests and Wilcoxon signed-rank tests.
+```mermaid
+flowchart LR
+  person["Participant<br/>plays Tetris in a dim room"]
+  phone["Smartphone on a holder<br/>Google Pixel 4"]
+  idetect["IDetect app<br/>YOLOv5 finds pupil and iris"]
+  band["Scosche Rhythm 24<br/>armband"]
+  elite["Elite HRV app"]
+  ratio["Average pupil-to-iris ratio"]
+  hrv["HRV score"]
+  xlsx[("Excel files")]
+  r["R scripts"]
 
-To reproduce the results:
-- Ensure the Excel files are correctly formatted and located in the specified directory.
-- Run the script in R or RStudio to generate statistical outputs and visualizations.
+  person -->|"front camera"| phone --> idetect --> ratio --> xlsx
+  person -->|"optical heart rate"| band -->|"Bluetooth"| elite --> hrv --> xlsx
+  xlsx --> r
+```
 
-## Key Findings
-- **Screen Luminance**: No significant effect of screen light on pupil size was found (p > 0.05), indicating minimal confounding influence in the experimental setup.
-- **First Experiment**: No significant differences in pupil size or HRV between easy and difficult Tetris levels, possibly due to insufficient stress induction or measurement issues (e.g., wristband placement, glasses removal).
-- **Second Experiment**:
-  - ANOVA revealed significant effects of stress conditions on both HRV (p < 0.001) and pupil size (p < 0.001).
-  - Post-hoc tests showed significant differences in HRV and pupil size between high-difficulty (Level 15) and baseline/lower-difficulty conditions.
-  - McNemar's tests indicated significant interdependence between pupil size and HRV changes under high-stress conditions (e.g., R1 vs. Level 15, p = 0.0003).
-- **Conclusion**: Smartphone-based pupillometry is a feasible, non-invasive method for stress monitoring, with pupil size changes correlating with HRV under high-stress conditions.
+- **Pupil-to-iris ratio:** pupil diameter divided by iris diameter. Dividing by the iris makes the value less dependent on the distance between the eye and the phone. Pupils tend to widen under stress.
+- **HRV:** variation in the time between heartbeats. It tends to fall under stress.
+- IDetect was written by a former graduate and is not part of this repository.
 
-## Limitations
-- **Environmental Factors**: Variations in ambient light may affect pupil size measurements in real-world settings.
-- **Device Variability**: Differences in smartphone camera quality and processing power may impact the accuracy of pupillometry.
-- **Sample Size**: The small sample size (18 and 17 participants) limits the generalizability of findings.
+### Three studies
 
-## Future Work
-- Increase sample size to enhance statistical power and enable parametric testing.
-- Develop machine learning models for continuous stress monitoring using pupil data in diverse environments.
-- Explore compatibility with various smartphone models to improve scalability.
+| Study | Participants | Conditions | Question |
+| --- | --- | --- | --- |
+| Pre-study | 6 | Screen, no screen | Does light from the dimmed screen change pupil size? |
+| Experiment 1 | 18 | Tetris level 1, level 10 | Do pupil size and HRV differ between easy and hard play? |
+| Experiment 2 | 17 | Baseline (R1), level 1, break (R2), level 15 | The same question, with resting measurements and a harder level |
+
+All participants were college students. They were told about the procedure and signed a consent form.
+
+### Procedure
+
+```mermaid
+flowchart TD
+  start["Baseline R1<br/>(experiment 2 only)"]
+  order{"Random starting level"}
+  easy1["Easy level, 5 min"]
+  hard1["Hard level, 5 min"]
+  rest["5 min break<br/>measured as R2 in experiment 2"]
+  second["The other level, 5 min"]
+  analysis["Compare conditions"]
+
+  start --> order
+  order --> easy1 --> rest
+  order --> hard1 --> rest
+  rest --> second --> analysis
+```
+
+Experiment 2 changed four things after the first one gave no clear result:
+
+1. The hard level went from 10 to 15.
+2. Participants could keep their glasses on.
+3. The armband was worn on the hand that was not used to play.
+4. A baseline and a measurement during the break were added.
+
+## Results
+
+### Pre-study: screen light
+
+No significant effect was found (sign test p = 1, Wilcoxon signed-rank test p = 0.44). With 6 participants this test could only detect a large effect.
+
+### Experiment 1: level 1 and level 10
+
+![Bar charts for experiment 1. The mean pupil-to-iris ratio is 0.400 at level 1 and 0.424 at level 10. The mean HRV score is 65.4 and 63.2](images/experiment1-means.png)
+
+| Measure | Change in the expected direction | Sign test p | Wilcoxon p |
+| --- | --- | --- | --- |
+| Pupil-to-iris ratio larger at level 10 | 11 of 18 | 0.24 | 0.20 |
+| HRV lower at level 10 | 11 of 18 | 0.24 | 0.17 |
+
+These tests are one-sided. Neither measure differed significantly.
+
+### Experiment 2: baseline, level 1, break and level 15
+
+A repeated-measures ANOVA found an effect of condition on both measures:
+
+| Measure | F(3, 48) | p |
+| --- | --- | --- |
+| Pupil-to-iris ratio | 24.62 | 8.6 × 10⁻¹⁰ |
+| HRV | 13.91 | 1.2 × 10⁻⁶ |
+
+Pairwise comparisons, p-values as reported. Values below 0.05 are in bold:
+
+| Pair | Pupil, sign test | Pupil, rank-sum | HRV, sign test | HRV, rank-sum |
+| --- | --- | --- | --- | --- |
+| R1 and R2 | 1 | 1 | 0.85 | 0.32 |
+| R1 and level 1 | 0.29 | 0.21 | **0.043** | 0.21 |
+| R1 and level 15 | **0.0005** | **0.005** | **0.0005** | **0.002** |
+| R2 and level 1 | 0.66 | 0.31 | 0.36 | 0.65 |
+| R2 and level 15 | **0.00003** | **0.014** | **0.0005** | **0.037** |
+| Level 1 and level 15 | **0.025** | 0.11 | **0.0005** | 0.067 |
+
+Level 15 differs from both resting conditions on both measures and with both tests. Level 1 and level 15 differ on the sign test only.
+
+The scripts also sort each participant's change in HRV and in pupil size into "increase" or "decrease" and compare the two with McNemar's test. From baseline to level 15 the two measures moved in opposite directions for most participants (p = 0.0003).
+
+### Conclusion of the report
+
+Pupil size measured with a smartphone changed in the expected direction at the hardest level, together with HRV. The report concludes that smartphone pupillometry is a feasible, non-invasive way to monitor stress in controlled conditions.
+
+## Repository contents
+
+```text
+├── Fyp Test1 Data with code/       Pre-study and experiment 1
+│   ├── fyp.R                       Analysis script
+│   ├── Fyp Data.xlsx               Ratios and HRV for level 1 and 10, screen and no screen
+│   ├── screen/, No screen/         App screenshots from the pre-study
+│   └── level 5/                    App screenshots of HRV and pupil readings
+├── FypTest2 Data with code/        Experiment 2
+│   ├── test2.R                     Analysis script and plots
+│   ├── test 2.xlsx                 Ratios and HRV for R1, level 1, R2 and level 15
+│   ├── HRV/                        Elite HRV screenshots (R1, G1 = level 1, G2 = level 15)
+│   └── pupil size/                 IDetect screenshots (r1, g1, r2, g2)
+├── FYP_Report.doc                  Full report
+├── 2024-Fyp-Steven-Tang.pptx       Presentation slides
+└── images/                         Images for this README
+```
+
+### Data columns
+
+| File | Columns |
+| --- | --- |
+| `Fyp Data.xlsx` | Participant, `Level1Ratio`, `Level1HRV`, `Level10Ratio`, `Level10HRV`, `Screen`, `NoScreen`, `start level`, `Remark` |
+| `test 2.xlsx` | `participants`, then `...Ratio` and `...HRV` for `R1`, `Level1`, `R2` and `Level15`, `start level` |
+
+`start level` is the Tetris level a participant played first.
+
+## Run the analysis
+
+You need [R](https://www.r-project.org/) 4.0 or newer. RStudio is optional.
+
+```bash
+git clone https://github.com/Sintsun/Smart-health-monitoring-by-detecting-human-eyes-irises-and-pupils.git
+```
+
+Install the packages the scripts use:
+
+```r
+install.packages(c("readxl", "ggpubr", "ez", "reshape2"))
+```
+
+Both scripts contain paths and lines that must be changed before they run on another computer.
+
+**In `fyp.R`:**
+
+| Line | Change |
+| --- | --- |
+| 1 to 6 | Keep `library("readxl")`. The `install.packages()` calls and the other two packages are not needed |
+| 8 and 9 | Set the working directory to `Fyp Test1 Data with code` and the path to `Fyp Data.xlsx` |
+| 56 | Replace `:=` with `<-`. Base R has no `:=` operator, so the script stops here |
+
+**In `test2.R`:**
+
+| Line | Change |
+| --- | --- |
+| 2 | Use `packages <- c("readxl", "ggpubr", "ez", "reshape2")`. The original list includes `nparld`, which is not on CRAN under that spelling (the package is `nparLD`), and the script does not call it |
+| 6 and 9 | Set the working directory to `FypTest2 Data with code` and the path to `test 2.xlsx` |
+| 98 | Replace `ratio_tests` with `hrv_tests`. The original prints the pupil p-values in the HRV sign test table |
+
+Then run each script from its own folder:
+
+```bash
+Rscript fyp.R
+Rscript test2.R
+```
+
+`Rscript` saves the plots of `test2.R` in `Rplots.pdf`. In RStudio, run the script line by line to see them in the plot pane. If you use `source("test2.R")`, wrap each `ggplot(...)` call in `print()`, or no plot is drawn.
+
+## What the scripts do
+
+```mermaid
+flowchart TD
+  x1[("Fyp Data.xlsx")]
+  x2[("test 2.xlsx")]
+  a1["fyp.R<br/>screen and no screen:<br/>sign test, signed-rank test"]
+  a2["fyp.R<br/>level 1 and level 10:<br/>sign test, Wilcoxon test"]
+  b1["test2.R<br/>long format, then<br/>repeated-measures ANOVA"]
+  b2["test2.R<br/>6 pairs of conditions:<br/>sign test, rank-sum test"]
+  b3["test2.R<br/>bar plots of means,<br/>violin plots with boxplots"]
+  c["Both scripts<br/>2 x 2 tables of increase and decrease,<br/>McNemar's test"]
+
+  x1 --> a1
+  x1 --> a2 --> c
+  x2 --> b1 --> b2 --> c
+  x2 --> b3
+```
+
+## Notes on the statistics
+
+Keep these points in mind when you read or reuse the numbers:
+
+- **The Wilcoxon tests are unpaired.** Apart from the pre-study, `wilcox.test()` is called without `paired = TRUE`, so it runs a rank-sum test for independent groups. The same people were measured in every condition, so the paired version is the usual choice and gives other p-values.
+- **The sign test p-values in `test2.R` are doubled.** `run_sign_test()` multiplies a p-value that is already two-sided by 2. The values in the table above are therefore twice as large as the exact test gives, which makes them conservative.
+- **There is no correction for multiple comparisons.** Six pairs are tested for each measure.
+- **"Increase" is reversed in the tables from `test2.R`.** Changes are calculated as first condition minus second, so "Increase" in the R1 and level 15 table means the value was higher at R1.
+- **McNemar's test does not measure correlation.** It checks whether the two measures went up equally often. No correlation between pupil size and HRV is calculated.
+
+The charts on this page were drawn from the Excel files with Python. The ANOVA, sign test, rank-sum and McNemar values were recalculated the same way and agree with the report, apart from small rounding differences.
+
+## Limitations and future work
+
+- **Light:** all tests took place in a dim room with a dimmed screen. Everyday light changes pupil size too.
+- **Phone:** camera quality and processing speed differ between phones. Only one model was used.
+- **Sample:** 18 and 17 students are a small and similar group.
+
+The report suggests a larger sample, and machine learning models that learn each person's pupil response for continuous monitoring.
 
 ## References
-The full list of references is included in the research report (see `References` section). Key citations include:
-- Hess and Polt (1964) on pupil size and cognitive effort.
-- Pedrotti et al. (2014) on pupil diameter for stress detection.
-- Yelamanchili et al. (2017) on Tetris as a stress-inducing method.
 
-## Contact
-For questions or contributions, please contact sintsun01@gmail.com
+The full list is in `FYP_Report.doc`. Key sources:
+
+- Hess and Polt (1964) on pupil size and mental effort
+- Pedrotti et al. (2014) on pupil diameter for stress detection
+- Yelamanchili et al. (2017) on Tetris as a way to induce stress
+
+Questions are welcome in the [issues](https://github.com/Sintsun/Smart-health-monitoring-by-detecting-human-eyes-irises-and-pupils/issues) of this repository.
