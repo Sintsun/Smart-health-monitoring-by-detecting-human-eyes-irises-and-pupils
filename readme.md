@@ -44,6 +44,10 @@ flowchart LR
 - **HRV:** variation in the time between heartbeats. It tends to fall under stress.
 - IDetect was written by a former graduate and is not part of this repository.
 
+![Three drawn eyes. At rest the pupil is 0.40 of the iris width, at the hard Tetris level 0.48. With the phone further away both circles are smaller and the ratio is still 0.40](images/pupil-ratio.svg)
+
+*Drawn to scale from the group means of experiment 2. The eye on the right shows why the pupil is divided by the iris.*
+
 ### Three studies
 
 | Study | Participants | Conditions | Question |

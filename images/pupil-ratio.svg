@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" font-family="'Segoe UI', Helvetica, Arial, sans-serif"><title>Pupil-to-iris ratio</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6feb"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d1242f"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e40c9"/></marker></defs>
+<rect width="960" height="400" rx="10" fill="#fff"/>
+<path d="M30.0 188Q170 -8.0 310.0 188Q170 384.0 30.0 188z" stroke="#c9d1d9" fill="#fafbfc" stroke-width="2" />
+<circle cx="170.0" cy="188.0" r="85.0" fill="#9ec5fe" stroke="#1f6feb" stroke-width="2" />
+<circle cx="170.0" cy="188.0" r="34.3" fill="#1f2328" stroke="none" stroke-width="1.5" />
+<text x="170.0" y="44.0" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="600">At rest</text>
+<line x1="85.0" y1="188.0" x2="85.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="255.0" y1="188.0" x2="255.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="87.0" y1="306.0" x2="253.0" y2="306.0" stroke="#1f6feb" stroke-width="1.8" marker-end="url(#b)" marker-start="url(#b)"/>
+<text x="170.0" y="326.0" font-size="14.5" fill="#1f6feb" text-anchor="middle">iris</text>
+<line x1="135.7" y1="188.0" x2="135.7" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="204.3" y1="188.0" x2="204.3" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="115.7" y1="76.0" x2="134.7" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="224.3" y1="76.0" x2="205.3" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="231.3" y="81.0" font-size="14.5" fill="#d9480f" text-anchor="start">pupil</text>
+<text x="170.0" y="352.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="600">ratio 0.40</text>
+<text x="170.0" y="376.0" font-size="14.5" fill="#59636e" text-anchor="middle">mean at baseline</text>
+<path d="M340.0 188Q480 -8.0 620.0 188Q480 384.0 340.0 188z" stroke="#c9d1d9" fill="#fafbfc" stroke-width="2" />
+<circle cx="480.0" cy="188.0" r="85.0" fill="#9ec5fe" stroke="#1f6feb" stroke-width="2" />
+<circle cx="480.0" cy="188.0" r="40.5" fill="#1f2328" stroke="none" stroke-width="1.5" />
+<text x="480.0" y="44.0" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="600">Hard Tetris level</text>
+<line x1="395.0" y1="188.0" x2="395.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="565.0" y1="188.0" x2="565.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="397.0" y1="306.0" x2="563.0" y2="306.0" stroke="#1f6feb" stroke-width="1.8" marker-end="url(#b)" marker-start="url(#b)"/>
+<text x="480.0" y="326.0" font-size="14.5" fill="#1f6feb" text-anchor="middle">iris</text>
+<line x1="439.5" y1="188.0" x2="439.5" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="520.5" y1="188.0" x2="520.5" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="419.5" y1="76.0" x2="438.5" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="540.5" y1="76.0" x2="521.5" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="547.5" y="81.0" font-size="14.5" fill="#d9480f" text-anchor="start">pupil</text>
+<text x="480.0" y="352.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="600">ratio 0.48</text>
+<text x="480.0" y="376.0" font-size="14.5" fill="#59636e" text-anchor="middle">mean at level 15</text>
+<path d="M720.9411764705883 188Q800 77.31764705882352 879.0588235294117 188Q800 298.6823529411765 720.9411764705883 188z" stroke="#c9d1d9" fill="#fafbfc" stroke-width="2" />
+<circle cx="800.0" cy="188.0" r="48.0" fill="#9ec5fe" stroke="#1f6feb" stroke-width="2" />
+<circle cx="800.0" cy="188.0" r="19.4" fill="#1f2328" stroke="none" stroke-width="1.5" />
+<text x="800.0" y="44.0" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="600">At rest, phone further away</text>
+<line x1="752.0" y1="188.0" x2="752.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="848.0" y1="188.0" x2="848.0" y2="310.0" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="754.0" y1="306.0" x2="846.0" y2="306.0" stroke="#1f6feb" stroke-width="1.8" marker-end="url(#b)" marker-start="url(#b)"/>
+<text x="800.0" y="326.0" font-size="14.5" fill="#1f6feb" text-anchor="middle">iris</text>
+<line x1="780.6" y1="188.0" x2="780.6" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="819.4" y1="188.0" x2="819.4" y2="72.0" stroke="#d9480f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="760.6" y1="76.0" x2="779.6" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="839.4" y1="76.0" x2="820.4" y2="76.0" stroke="#d9480f" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="846.4" y="81.0" font-size="14.5" fill="#d9480f" text-anchor="start">pupil</text>
+<text x="800.0" y="352.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="600">ratio still 0.40</text>
+<text x="800.0" y="376.0" font-size="14.5" fill="#59636e" text-anchor="middle">both circles shrink together</text>
+<line x1="640.0" y1="70.0" x2="640.0" y2="380.0" stroke="#c9d1d9" stroke-width="1.5"/>
+</svg>
